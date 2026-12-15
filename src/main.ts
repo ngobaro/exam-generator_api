@@ -50,6 +50,8 @@ class ExamController {
 class AppModule {}
 
 NestFactory.create(AppModule).then((app) => {
-  app.enableCors({ origin: process.env.FRONTEND_URL || true });
+  // FRONTEND_URL có thể chứa nhiều địa chỉ, cách nhau bằng dấu phẩy
+  const origins = (process.env.FRONTEND_URL || '').split(',').map((s) => s.trim().replace(/\/$/, '')).filter(Boolean);
+  app.enableCors({ origin: origins.length ? origins : true });
   return app.listen(Number(process.env.PORT) || 3000, '0.0.0.0');
 });
