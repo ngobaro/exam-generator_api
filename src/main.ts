@@ -33,8 +33,10 @@ class ExamController {
   async svg(@Body('tikz') tikz: string) {
     try {
       return { svg: await toSvg(tikz) };
-    } catch {
-      throw new BadRequestException('Mã hình bị lỗi, hãy sửa hoặc vẽ lại.');
+    } catch (e) {
+      console.error(e);
+      const detail = String((e as Error)?.message ?? e).slice(-300);
+      throw new BadRequestException(`Mã hình bị lỗi, hãy sửa hoặc vẽ lại. (${detail})`);
     }
   }
 
