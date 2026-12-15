@@ -1,3 +1,23 @@
-{"name":"backend","private":true,"scripts":{"start":"tsc && node --env-file=.env dist/main.js"},
-"dependencies":{"@nestjs/common":"^11","@nestjs/core":"^11","@nestjs/platform-express":"^11","node-tikzjax":"^1","reflect-metadata":"^0.2","rxjs":"^7"},
-"devDependencies":{"typescript":"~5.7","@types/node":"^22","@types/express":"^5","@types/multer":"^1"}}
+{
+  "name": "backend",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "dev": "tsc && node --env-file-if-exists=.env dist/main.js"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11",
+    "@nestjs/core": "^11",
+    "@nestjs/platform-express": "^11",
+    "node-tikzjax": "^1",
+    "reflect-metadata": "^0.2",
+    "rxjs": "^7"
+  },
+  "devDependencies": {
+    "typescript": "~5.7",
+    "@types/node": "^22",
+    "@types/express": "^5",
+    "@types/multer": "^1"
+  }
+}

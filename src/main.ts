@@ -49,4 +49,7 @@ class ExamController {
 @Module({ controllers: [ExamController] })
 class AppModule {}
 
-NestFactory.create(AppModule).then((app) => app.listen(3000, '127.0.0.1'));
+NestFactory.create(AppModule).then((app) => {
+  app.enableCors({ origin: process.env.FRONTEND_URL || true });
+  return app.listen(Number(process.env.PORT) || 3000, '0.0.0.0');
+});
